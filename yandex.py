@@ -127,17 +127,20 @@ async def download_handler(callback: types.CallbackQuery):
     try:
         if data == "dl_liked":
             title = "Liked"
-            tracks = [t.track for t in client.users_likes_tracks().fetch_tracks()]
+            # ИСПРАВЛЕНИЕ: Для лайков fetch_tracks() сразу возвращает список объектов Track
+            tracks = client.users_likes_tracks().fetch_tracks()
         else:
             kind = data.split("_")[2]
             pl = client.users_playlists(kind)
             title = pl.title
+            # Здесь всё верно: в плейлистах лежат PlaylistItem, у которых есть .track
             tracks = [item.track for item in pl.fetch_tracks()]
 
         filename = f"list_{callback.from_user.id}.txt"
         with open(filename, "w", encoding="utf-8") as f:
             for t in tracks:
-                artists = ", ".join([a.name for a in t.artists])
+                # Проверяем, есть ли артисты, чтобы не вылетела новая ошибка
+                artists = ", ".join([a.name for a in t.artists]) if t.artists else "Unknown Artist"
                 f.write(f"{artists} — {t.title}\n")
 
         await callback.message.answer_document(types.FSInputFile(filename, filename=f"{title}.txt"))
@@ -152,4 +155,5 @@ async def main():
 if __name__ == "__main__":
 
     asyncio.run(main())
+
 
