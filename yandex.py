@@ -7,7 +7,7 @@ from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.utils.keyboard import InlineKeyboardBuilder
-from yandex_music import Client
+from yandex-music import Client
 
 # Настройки
 TG_TOKEN = '8715599495:AAHVvmvOmp00UtraS-IqPhigk9_uJmDZ_Co'
@@ -150,4 +150,5 @@ async def main():
     await dp.start_polling(bot)
 
 if __name__ == "__main__":
+
     asyncio.run(main())
